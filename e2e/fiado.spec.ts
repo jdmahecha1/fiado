@@ -26,7 +26,11 @@ test('con la tienda de ejemplo se ve quién debe y se puede anotar un abono', as
   await page.screenshot({ path: `test-results/anotar-${info.project.name}.png` });
   await page.getByRole('button', { name: 'Anotar abono' }).last().click();
   await expect(page.locator('.saldo strong')).toHaveText('$37.500');
-  await expect(page.locator('.historial li').first()).toContainText('Nequi');
+  const fila = page.locator('.historial li').first();
+  await expect(fila).toContainText('Nequi');
+  await expect(fila.locator('.hist-valor')).toHaveText('−$20.000');
+  // La fila del abono no hereda el estilo del botón verde (pasó en la 0.1.0).
+  await expect(fila).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
 
   // El botón de atrás vuelve a la lista.
   await page.goBack();

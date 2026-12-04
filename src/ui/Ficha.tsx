@@ -71,7 +71,7 @@ export function Ficha({ cuaderno, cliente, acciones, volver, editar }: Props) {
       ) : (
         <ul className="historial">
           {movs.map((m) => (
-            <li key={m.id} className={m.tipo}>
+            <li key={m.id} className={`mov-${m.tipo}`}>
               <div>
                 <span className="hist-nota">{m.nota || (m.tipo === 'fiado' ? 'Fiado' : 'Abono')}</span>
                 <span className="hist-fecha">{fechaCorta.format(new Date(m.fecha))}</span>
